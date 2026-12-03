@@ -22,7 +22,7 @@ using PositionType = Barotrauma.Level.PositionType;
 
 namespace FewerSonarMarkers
 {
-  public partial class Mod : IAssemblyPlugin
+  public partial class Mod
   {
     public static string[] allPositionTypes = new string[]{
       "None","MainPath","SidePath","Cave","Ruin","Wreck","BeaconStation","Abyss","AbyssCave","Outpost",

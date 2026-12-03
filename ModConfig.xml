@@ -1,0 +1,6 @@
+<ModConfig>
+  <Assembly Folder="%ModDir%/Source Code/Client" Target="Client" IsScript="true" UseInternalAccessName="false" />
+  <Assembly Folder="%ModDir%/Source Code/Server" Target="Server" IsScript="true" UseInternalAccessName="false" />
+  <Assembly Folder="%ModDir%/Source Code/Shared" Target="Any" IsScript="true" UseInternalAccessName="false" />
+  <Assembly Folder="%ModDir%/BuildSpecific/LuaPlugin" Target="Any" IsScript="true" UseInternalAccessName="false" />
+</ModConfig>

@@ -15,7 +15,7 @@ using Barotrauma.Networking;
 
 namespace FewerSonarMarkers
 {
-  public partial class Mod : IAssemblyPlugin
+  public partial class Mod
   {
     // this is relative to barotrauma folder
     public static string ModSettingsFolder = "ModSettings\\";

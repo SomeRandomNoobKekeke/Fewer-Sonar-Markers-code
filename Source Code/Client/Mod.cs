@@ -3,30 +3,26 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 
 using Barotrauma;
+using Barotrauma.LuaCs;
 using HarmonyLib;
 using Microsoft.Xna.Framework;
 
 using System.IO;
 using Barotrauma.Items.Components;
-using System.Text.Json;
-using System.Text.Json.Serialization;
-using Barotrauma.Networking;
 
-[assembly: IgnoresAccessChecksTo("Barotrauma")]
-[assembly: IgnoresAccessChecksTo("DedicatedServer")]
-[assembly: IgnoresAccessChecksTo("BarotraumaCore")]
+
 
 namespace FewerSonarMarkers
 {
-  public partial class Mod : IAssemblyPlugin
+  public partial class Mod
   {
     public static Settings settings;
 
-    public Harmony harmony;
+    public Harmony Harmony = new Harmony("fewer.sonar.markers");
 
-    public void Initialize()
+    public void Init()
     {
-      harmony = new Harmony("fewer.sonar.markers");
+
       try
       {
         figureOutModVersionAndDirPath();
@@ -58,24 +54,21 @@ namespace FewerSonarMarkers
 
     public void patchAll()
     {
-      harmony.Patch(
+      Harmony.Patch(
         original: typeof(Sonar).GetMethod("DrawSonar", AccessTools.all),
         prefix: new HarmonyMethod(typeof(Mod).GetMethod("Sonar_DrawSonar_Replace"))
       );
 
-      harmony.Patch(
+      Harmony.Patch(
         original: typeof(DebugConsole).GetMethod("IsCommandPermitted", AccessTools.all),
         postfix: new HarmonyMethod(typeof(Mod).GetMethod("permitCommands"))
       );
     }
 
-    public void OnLoadCompleted() { }
-    public void PreInitPatching() { }
-
     public void Dispose()
     {
-      harmony.UnpatchSelf();
-      harmony = null;
+      Harmony.UnpatchSelf();
+      Harmony = null;
       removeCommands();
       settings = null;
     }

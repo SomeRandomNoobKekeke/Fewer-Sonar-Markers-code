@@ -19,7 +19,7 @@ using PositionType = Barotrauma.Level.PositionType;
 
 namespace FewerSonarMarkers
 {
-  public partial class Mod : IAssemblyPlugin
+  public partial class Mod
   {
     public static bool Sonar_DrawSonar_Replace(SpriteBatch spriteBatch, Rectangle rect, Sonar __instance)
     {

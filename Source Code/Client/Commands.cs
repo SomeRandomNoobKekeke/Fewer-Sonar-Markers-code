@@ -16,7 +16,7 @@ using Barotrauma.Networking;
 
 namespace FewerSonarMarkers
 {
-  public partial class Mod : IAssemblyPlugin
+  public partial class Mod
   {
     public static Dictionary<string, Action<string[]>> subCommands = new Dictionary<string, Action<string[]>>()
     {
@@ -293,11 +293,11 @@ namespace FewerSonarMarkers
 
     public static void removeCommands()
     {
-      DebugConsole.Commands.RemoveAll(c => c.Names.Contains("debugmissions"));
-      DebugConsole.Commands.RemoveAll(c => c.Names.Contains("sm"));
-      DebugConsole.Commands.RemoveAll(c => c.Names.Contains("sm_save"));
-      DebugConsole.Commands.RemoveAll(c => c.Names.Contains("sm_load"));
-      DebugConsole.Commands.RemoveAll(c => c.Names.Contains("sm_log"));
+      DebugConsole.Commands.RemoveAll(c => c.Names[0].Value == "debugmissions");
+      DebugConsole.Commands.RemoveAll(c => c.Names[0].Value == "sm");
+      DebugConsole.Commands.RemoveAll(c => c.Names[0].Value == "sm_save");
+      DebugConsole.Commands.RemoveAll(c => c.Names[0].Value == "sm_load");
+      DebugConsole.Commands.RemoveAll(c => c.Names[0].Value == "sm_log");
     }
 
     public static void permitCommands(Identifier command, ref bool __result)

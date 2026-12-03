@@ -23,7 +23,7 @@ using PositionType = Barotrauma.Level.PositionType;
 
 namespace FewerSonarMarkers
 {
-  public partial class Mod : IAssemblyPlugin
+  public partial class Mod
   {
     public static bool once = false;
 
@@ -37,7 +37,8 @@ namespace FewerSonarMarkers
         {
           if (!mySettings.drawMarkersIn.AbandonedOutpostMission) return false;
           return true;
-        };
+        }
+        ;
 
         if (mission is EliminateTargetsMission etm)
         {
@@ -46,19 +47,22 @@ namespace FewerSonarMarkers
           if (etm.TargetSubType == SubmarineType.Ruin && !mySettings.drawMarkersIn.ClearRuinMission) return false;
 
           return true;
-        };
+        }
+        ;
 
         if (mission is BeaconMission)
         {
           if (!mySettings.drawMarkersIn.BeaconMission) return false;
           return true;
-        };
+        }
+        ;
 
         if (mission is EndMission)
         {
           if (!mySettings.drawMarkersIn.EndMission) return false;
           return true;
-        };
+        }
+        ;
 
         if (mission is MineralMission mm)
         {
@@ -81,7 +85,8 @@ namespace FewerSonarMarkers
           string[] pos = $"{monm.spawnPosType}".Split(", ");
           if (!pos.Any((p) => mySettings.allowedPositionsIn["MonsterMission"][p])) return false;
           return true;
-        };
+        }
+        ;
 
         if (mission is NestMission nm)
         {
@@ -97,13 +102,15 @@ namespace FewerSonarMarkers
           }
 
           return true;
-        };
+        }
+        ;
 
         if (mission is PirateMission)
         {
           if (!mySettings.drawMarkersIn.PirateMission) return false;
           return true;
-        };
+        }
+        ;
 
         if (mission is SalvageMission sm)
         {
@@ -114,13 +121,15 @@ namespace FewerSonarMarkers
           if (!pos.Any((p) => mySettings.allowedPositionsIn["SalvageMission"][p])) return false;
 
           return true;
-        };
+        }
+        ;
 
         if (mission is ScanMission)
         {
           if (!mySettings.drawMarkersIn.ScanMission) return false;
           return true;
-        };
+        }
+        ;
 
         return true;
       }

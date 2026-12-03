@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Barotrauma;
+using Barotrauma.LuaCs;
 using Microsoft.Xna.Framework;
 
 using System.Text.Json;
@@ -10,13 +11,9 @@ using System.Text.Json.Serialization;
 using System.IO;
 using Barotrauma.Networking;
 
-[assembly: IgnoresAccessChecksTo("Barotrauma")]
-[assembly: IgnoresAccessChecksTo("DedicatedServer")]
-[assembly: IgnoresAccessChecksTo("BarotraumaCore")]
-
 namespace FewerSonarMarkers
 {
-  public partial class Mod : IAssemblyPlugin
+  public partial class Mod
   {
 
     public static string ModVersion = "1.0.0";

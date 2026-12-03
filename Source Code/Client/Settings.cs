@@ -15,7 +15,7 @@ using Barotrauma.Networking;
 
 namespace FewerSonarMarkers
 {
-  public partial class Mod : IAssemblyPlugin
+  public partial class Mod
   {
 
 

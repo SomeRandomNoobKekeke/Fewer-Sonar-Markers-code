@@ -11,16 +11,12 @@ using System.Text.Json.Serialization;
 using System.Linq;
 using System.Collections.Generic;
 
-[assembly: IgnoresAccessChecksTo("Barotrauma")]
-[assembly: IgnoresAccessChecksTo("DedicatedServer")]
-[assembly: IgnoresAccessChecksTo("BarotraumaCore")]
-
 namespace FewerSonarMarkers
 {
-  public partial class Mod : IAssemblyPlugin
+  public partial class Mod
   {
     public static Settings settings;
-    public void Initialize()
+    public void Init()
     {
       figureOutModVersionAndDirPath();
       createFolders();
@@ -29,9 +25,6 @@ namespace FewerSonarMarkers
       GameMain.LuaCs.Networking.Receive("fsm_init", Settings.net_recieve_init);
       GameMain.LuaCs.Networking.Receive("fsm_sync", Settings.net_recieve_sync);
     }
-
-    public void OnLoadCompleted() { }
-    public void PreInitPatching() { }
 
     public void Dispose()
     {
