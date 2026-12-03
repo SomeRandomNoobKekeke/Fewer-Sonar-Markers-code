@@ -64,7 +64,7 @@ namespace FewerSonarMarkers
       );
 
       harmony.Patch(
-        original: typeof(LuaGame).GetMethod("IsCustomCommandPermitted"),
+        original: typeof(DebugConsole).GetMethod("IsCommandPermitted", AccessTools.all),
         postfix: new HarmonyMethod(typeof(Mod).GetMethod("permitCommands"))
       );
     }

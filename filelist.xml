@@ -1,4 +1,4 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<contentpackage name="Fewer Sonar Markers (code)" modversion="4.2.1" corepackage="False" steamworkshopid="3270546793" gameversion="1.5.7.0">
+<contentpackage name="Fewer Sonar Markers" modversion="4.2.2" corepackage="False" steamworkshopid="3198868074" gameversion="1.12.6.2">
   <Item file="%ModDir%/dummyitem.xml" />
 </contentpackage>
