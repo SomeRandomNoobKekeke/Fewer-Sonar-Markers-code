@@ -105,7 +105,7 @@ namespace FewerSonarMarkers
         }
         ;
 
-        if (mission is PirateMission)
+        if (mission is SubmarineEncounterMission)
         {
           if (!mySettings.drawMarkersIn.PirateMission) return false;
           return true;
